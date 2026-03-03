@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>مكتبة البيان</title>
+	<style>
+		body {
+			background: linear-gradient(135deg, #232946 60%, #eaf2fb 100%);
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			align-items: center;
+			font-family: 'Cairo', Arial, sans-serif;
+			margin: 0;
+		}
+		   .container {
+			   background: #f6f7fb;
+			   padding: 50px 40px 40px 40px;
+			   border-radius: 18px;
+			   box-shadow: 0 4px 24px rgba(35,41,70,0.12);
+			   text-align: center;
+			   margin-top: 40px;
+			   min-width: 1000px;
+			   min-height: 700px;
+			   max-width: 95vw;
+			   display: flex;
+			   flex-direction: column;
+			   align-items: center;
+			   justify-content: flex-start;
+			   position: relative;
+			   overflow: hidden;
+		   }
+		   .library-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(135deg, #232946 0%, #2d7be5 80%, #a3bffa 100%);
+    border: none;
+    border-radius: 48px;
+    box-shadow: 0 12px 32px rgba(45,123,229,0.18), 0 2px 8px rgba(35,41,70,0.10);
+    padding: 36px 0;
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #2d7be5;
+    transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 800px;
+    position: relative;
+    overflow: hidden;
+    animation: title-shine 3s ease-in-out infinite;
+}
+@keyframes title-shine {
+    0% {
+        background: linear-gradient(135deg, #232946 0%, #2d7be5 80%, #a3bffa 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #2d7be5 0%, #232946 80%, #a3bffa 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #232946 0%, #2d7be5 80%, #a3bffa 100%);
+    }
+}
+.library-title::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(163,191,250,0.15) 0%, rgba(45,123,229,0.08) 100%);
+    z-index: 0;
+    border-radius: 48px;
+    pointer-events: none;
+    animation: shine-effect 2.5s infinite linear;
+}
+@keyframes shine-effect {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+.library-title span {
+    position: relative;
+    z-index: 1;
+}
+.library-title:hover {
+    box-shadow: 0 24px 64px rgba(45,123,229,0.28), 0 4px 16px rgba(35,41,70,0.18);
+    transform: scale(1.04);
+    background: linear-gradient(135deg, #2d7be5 0%, #232946 80%, #a3bffa 100%);
+}
+@keyframes vertical-border {
+    0% { border-radius: 40px; }
+    100% { border-radius: 60px; }
+}
+		h1 {
+			color: #232946;
+			font-size: 2.5rem;
+			margin-bottom: 18px;
+			letter-spacing: 2px;
+		}
+		p {
+			color: #232946;
+			font-size: 1.2rem;
+			margin-top: 0;
+		}
+		.sections {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 60px;
+			margin-top: 60px;
+		}
+		   .section {
+			   background: #e0e7f0;
+			   border-radius: 30px;
+			   border: 2.5px solid #232946;
+			   box-shadow: 0 20px 10px rgba(35,41,70,0.07);
+			   padding: 30px 28px;
+			   min-width: 270px;
+			   min-height: 50px;
+			   max-width: 160px;
+			   display: flex;
+			   align-items: center;
+			   justify-content: center;
+			   text-align: center;
+			margin-top: 10px;
+			   margin-bottom: 30px;
+			   transition: transform 0.2s, box-shadow 0.3s, background 0.3s, opacity 0.4s;
+			   cursor: pointer;
+		   }
+		.section:hover {
+			transform: translateY(-6px) scale(1.03);
+			box-shadow: 0 6px 24px rgba(35,41,70,0.10), 0 0 20px rgba(45,123,229,0.3);
+			background: linear-gradient(135deg, #e0e7f0, #c9d1d9);
+			opacity: 0.95;
+			animation: section-glow 1.5s ease-in-out infinite alternate;
+		}
+
+		@keyframes section-glow {
+			0% {
+				box-shadow: 0 6px 24px rgba(35,41,70,0.10), 0 0 20px rgba(45,123,229,0.3);
+			}
+			100% {
+				box-shadow: 0 6px 24px rgba(35,41,70,0.10), 0 0 30px rgba(58,166,255,0.5);
+			}
+		}
+		   .section:active {
+			background: linear-gradient(135deg, #b6c0d0, #e0e7f0);
+			box-shadow: 0 2px 8px rgba(35,41,70,0.15);
+			opacity: 0.7;
+		   }
+		   .dark-mode .section h2 {
+			   color: #79c0ff;
+		   }
+		   .dark-mode p {
+			   color: #c9d1d9;
+		   }
+		   .section:first-child {
+			   margin-bottom: 20px;
+		   }
+		   .section h2 {
+			   color: #232946;
+			   font-size: 1.8rem;
+			   margin-bottom: 11px;
+			   text-align: center;
+		   }
+		.section ul {
+			padding-right: 18px;
+			margin: 0;
+		}
+		.section li {
+			margin-bottom: 10px;
+			font-size: 1.05rem;
+		}
+		.section a {
+			color: #2d7be5;
+			text-decoration: none;
+		}
+		.section a:hover {
+			text-decoration: underline;
+		}
+		.supervision {
+			margin-top: 40px;
+			background: rgba(255, 255, 255, 0.9);
+			border: 2px solid #232946;
+			border-radius: 12px;
+			padding: 10px 15px;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+			font-size: 1.2rem;
+			color: #232946;
+			font-weight: 600;
+			text-align: center;
+			display: inline-block;
+		}
+		.footer {
+			display: flex;
+			justify-content: space-between;
+			margin-top: -10px;
+			gap: 20px;
+		}
+		.container > * {
+			position: relative;
+			z-index: 1;
+		}
+		.theme-toggle {
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			background: rgba(255, 255, 255, 0.9);
+			border: 2px solid #232946;
+			border-radius: 50%;
+			width: 50px;
+			height: 50px;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 24px;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+		.theme-toggle:hover {
+			transform: scale(1.1);
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+		}
+
+		/* QR button styles */
+		.qr-button {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			background: #2d7be5;
+			color: #fff;
+			border: none;
+			border-radius: 50%;
+			width: 60px;
+			height: 60px;
+			font-size: 1.5rem;
+			cursor: pointer;
+			box-shadow: 0 4px 12px rgba(45,123,229,0.3);
+			transition: transform 0.2s, box-shadow 0.3s;
+		}
+		.qr-button:hover {
+			transform: scale(1.08);
+			box-shadow: 0 6px 20px rgba(45,123,229,0.5);
+		}
+
+		/* Modal for QR code */
+		.qr-modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.6);
+			align-items: center;
+			justify-content: center;
+			z-index: 1000;
+		}
+		.qr-content {
+			background: #fff;
+			padding: 20px;
+			border-radius: 12px;
+			text-align: center;
+			position: relative;
+		}
+		.qr-close {
+			position: absolute;
+			top: 8px;
+			right: 12px;
+			font-size: 24px;
+			cursor: pointer;
+		}
+		.qr-content img {
+			max-width: 200px;
+			height: auto;
+		}
+		.dark-mode .theme-toggle {
+			background: rgba(0, 0, 0, 0.9);
+			border-color: #fff;
+			color: #fff;
+		}
+		.dark-mode {
+			background: linear-gradient(135deg, #0d1117 60%, #161b22 100%);
+		}
+		.dark-mode .container {
+			background: #21262d;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+		}
+		.dark-mode .library-title {
+			background: linear-gradient(135deg, #21262d 0%, #58a6ff 80%, #79c0ff 100%);
+			color: #f0f6fc;
+		}
+		.dark-mode .section:hover {
+			transform: translateY(-6px) scale(1.03);
+			box-shadow: 0 6px 24px rgba(48,54,61,0.20), 0 0 20px rgba(88,166,255,0.4);
+			background: linear-gradient(135deg, #30363d, #404040);
+			opacity: 0.95;
+			animation: section-glow-dark 1.5s ease-in-out infinite alternate;
+		}
+
+		@keyframes section-glow-dark {
+			0% {
+				box-shadow: 0 6px 24px rgba(48,54,61,0.20), 0 0 20px rgba(88,166,255,0.4);
+			}
+			100% {
+				box-shadow: 0 6px 24px rgba(48,54,61,0.20), 0 0 30px rgba(121,192,255,0.6);
+			}
+		}
+		.dark-mode .section h2 {
+			color: #31507e;
+		}
+		.dark-mode .section a {
+			color: #31507e;
+		}
+		.dark-mode .supervision {
+			background: rgba(65, 74, 85, 0.9);
+			border-color: #31507e;
+			color: #c9d1d9;
+		}
+	</style>
+</head>
+<body>
+	<!-- QR code button and modal -->
+	<button id="qrButton" class="qr-button" title="QR كود">📱</button>
+	<div id="qrModal" class="qr-modal">
+		<div class="qr-content">
+			<span id="closeQr" class="qr-close">&times;</span>
+			<img id="qrImage" src="" alt="كود الاستجابة السريعة" />
+		</div>
+	</div>
+
+	<div class="container">
+		<button class="theme-toggle" id="themeToggle" title="تبديل الوضع">☀️</button>
+		<h1 class="library-title"><span>مكتبة البَيان</span></h1>
+		   <div class="section">
+    <a href="books.html">
+        <h2>الكتب الإلكترونية</h2>
+    </a>
+</div>
+
+<div class="section">
+    <a href="articles.html">
+        <h2>المقالات</h2>
+    </a>
+</div>
+
+<div class="section">
+    <a href="stories.html">
+        <h2>القصص</h2>
+    </a>
+</div>
+		   </div>
+		   <!-- الأقسام المنفصلة أُزيلت لأن كل قسم أصبح في صفحة منفصلة -->
+		<div class="footer">
+			<p class="supervision">بإشراف مَدرسة خالد بن الوليد الثانوية</p>
+			<p class="supervision">مديرية لواء الموقر</p>
+		</div>
+	</div>
+	<script>
+		const themeToggle = document.getElementById('themeToggle');
+		const body = document.body;
+
+		// تحقق من الوضع المحفوظ
+		const savedTheme = localStorage.getItem('theme');
+		if (savedTheme === 'dark') {
+			body.classList.add('dark-mode');
+			themeToggle.textContent = '🌙';
+		} else {
+			themeToggle.textContent = '☀️';
+		}
+
+		// تبديل الوضع
+		themeToggle.addEventListener('click', () => {
+			body.classList.toggle('dark-mode');
+			const isDark = body.classList.contains('dark-mode');
+			themeToggle.textContent = isDark ? '🌙' : '☀️';
+			localStorage.setItem('theme', isDark ? 'dark' : 'light');
+		});
+
+		// QR code button behavior
+		const qrButton = document.getElementById('qrButton');
+		const qrModal = document.getElementById('qrModal');
+		const qrImage = document.getElementById('qrImage');
+		const closeQr = document.getElementById('closeQr');
+
+		// fixed link used for all visitors: replace with your published address
+		const fixedLink = encodeURIComponent('https://mogtx.github.io/shoman/');
+		qrButton.addEventListener('click', () => {
+			qrImage.src = `https://chart.googleapis.com/chart?cht=qr&chs=250x250&chl=${fixedLink}`;
+			qrModal.style.display = 'flex';
+		});
+
+		closeQr.addEventListener('click', () => {
+			qrModal.style.display = 'none';
+		});
+
+		// hide modal if clicking outside content
+		qrModal.addEventListener('click', (e) => {
+			if (e.target === qrModal) {
+				qrModal.style.display = 'none';
+			}
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المقالات - مكتبة البيان</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #232946 60%, #eaf2fb 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Cairo', Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    background: #f6f7fb;
+    padding: 40px 30px;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(35,41,70,0.08);
+    text-align: center;
+    margin-top: 40px;
+    width: 90%;
+    max-width: 900px;
+}
+
+/* العنوان */
+.articles-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #232946;
+    background: linear-gradient(135deg, #eaf2fb 60%, #d1dbe8 100%);
+    border: 3px solid #232946;
+    border-radius: 24px;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    animation: title-shine 3s ease-in-out infinite;
+}
+
+@keyframes title-shine {
+    0% {
+        background: linear-gradient(135deg, #eaf2fb 60%, #d1dbe8 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #d1dbe8 60%, #eaf2fb 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #eaf2fb 60%, #d1dbe8 100%);
+    }
+}
+
+/* البحث */
+.search-container {
+    position: relative;
+    width: 280px;
+    margin: 0 0 30px auto; /* يمين */
+}
+
+.search-box {
+    width: 100%;
+    padding: 12px 40px 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #f1f3ff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-size: 14px;
+    direction: rtl;
+    text-align: right;
+}
+
+.search-container::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 35%;
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%232d7be5' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 20l-5.6-5.6a7 7 0 10-1.4 1.4L20 21l1-1zM10 16a6 6 0 110-12 6 6 0 010 12z'/></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Grid */
+.articles-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+/* الكرت */
+.article-card {
+    background: #fafafa;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(35,41,70,0.08), 0 0 15px rgba(45,123,229,0.2);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.article-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: linear-gradient(135deg, #2d7be5 0%, #6c63ff 50%, #a3bffa 100%);
+    box-shadow: inset 0 0 20px rgba(45,123,229,0.3);
+}
+
+.article-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(107,99,255,0.25), 0 0 30px rgba(45,123,229,0.4);
+    animation: card-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes card-glow {
+    0% {
+        box-shadow: 0 20px 50px rgba(107,99,255,0.25), 0 0 30px rgba(45,123,229,0.4);
+    }
+    100% {
+        box-shadow: 0 20px 50px rgba(107,99,255,0.25), 0 0 40px rgba(58,166,255,0.6);
+    }
+}
+
+.article-title {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* رابط كامل للكرت */
+.card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+/* زر الرجوع */
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #fff;
+    background: #232946;
+    padding: 8px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.back:hover {
+    background: #2d7be5;
+}
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #232946;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.dark-mode .theme-toggle {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: #fff;
+    color: #fff;
+}
+.dark-mode {
+    background: linear-gradient(135deg, #0d1117 60%, #161b22 100%);
+}
+.dark-mode .container {
+    background: #21262d;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+}
+.dark-mode .article-card {
+    background: #30363d;
+}
+.dark-mode .article-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(88,166,255,0.3), 0 0 30px rgba(88,166,255,0.5);
+    animation: card-glow-dark 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes card-glow-dark {
+    0% {
+        box-shadow: 0 20px 50px rgba(88,166,255,0.3), 0 0 30px rgba(88,166,255,0.5);
+    }
+    100% {
+        box-shadow: 0 20px 50px rgba(88,166,255,0.3), 0 0 40px rgba(121,192,255,0.7);
+    }
+}
+.dark-mode .article-title {
+    color: #f0f6fc;
+}
+.dark-mode .article-description {
+    color: #c9d1d9;
+    background: linear-gradient(135deg, #21262d 0%, #58a6ff 100%);
+}
+.dark-mode .search-box {
+    background: #30363d;
+    color: #f0f6fc;
+    border-color: #58a6ff;
+}
+.dark-mode .search-box::placeholder {
+    color: #79c0ff;
+}
+.dark-mode .back {
+    background: #30363d;
+    border-color: #58a6ff;
+    color: #79c0ff;
+}
+.dark-mode .back:hover {
+    background: #58a6ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<button class="theme-toggle" id="themeToggle" title="تبديل الوضع">☀️</button>
+<h1 class="articles-title">المقالات</h1>
+
+<div class="search-container">
+<input type="text" class="search-box" id="searchBox" placeholder="ابحث عن مقالة...">
+</div>
+
+<ul class="articles-list" id="articlesList"></ul>
+
+<a class="back" href="index.html">العودة للصفحة الرئيسية</a>
+</div>
+
+<script>
+
+/* بيانات المقالات */
+const articles = [
+{
+    title: "مقالة النجاح",
+    keywords: "النجاح التفوق العمل",
+    category: "نجاح وتطوير",
+    link: "articles/article-success.html"
+},
+{
+    title: "مقالة الصديق الوفي",
+    keywords: "الصداقة الوفاء الحب",
+    category: "قصص وحياة",
+    link: "articles/article-friend.html"
+},
+{
+    title: "مقالة تطوير الذات",
+    keywords: "تطوير الذات النمو",
+    category: "نجاح وتطوير",
+    link: "articles/article-development.html"
+},
+{
+    title: "مقالة القراءة الفعّالة",
+    keywords: "القراءة الكتب",
+    category: "تعليم وقراءة",
+    link: "articles/article-reading.html"
+},
+{
+    title: "مقالة التفكير الإيجابي",
+    keywords: "التفكير الإيجابي الحياة",
+    category: "تفكير ونفسية",
+    link: "articles/article-positive.html"
+},
+{
+    title: "مقالة الصحة النفسية",
+    keywords: "الصحة النفسية التوازن العقلي",
+    category: "تفكير ونفسية",
+    link: "articles/article-seha.html"
+}
+];
+
+/* عرض المقالات */
+function displayArticles(data) {
+    const list = document.getElementById("articlesList");
+    list.innerHTML = "";
+
+    if(data.length === 0){
+        list.innerHTML = "<li style='grid-column:1/-1;padding:40px;color:#a3bffa'>لم يتم العثور على مقالات مطابقة</li>";
+        return;
+    }
+
+    data.sort((a,b)=> a.category.localeCompare(b.category));
+
+    data.forEach(article => {
+        const li = document.createElement("li");
+        li.className = "article-card";
+
+        li.innerHTML = `
+            <a href="${article.link}" class="card-link" target="_blank" rel="noopener noreferrer">
+                <div class="article-title">${article.title}</div>
+            </a>
+        `;
+
+        list.appendChild(li);
+    });
+}
+
+/* فتح وإغلاق الأجزاء */
+document.getElementById("searchBox").addEventListener("keyup", applyFilters);
+
+function applyFilters(){
+const searchValue = document.getElementById("searchBox").value.trim();
+
+let filtered = articles.filter(article => {
+
+let matchSearch =
+article.title.includes(searchValue) ||
+article.keywords.includes(searchValue) ||
+article.category.includes(searchValue);
+
+return matchSearch;
+});
+
+displayArticles(filtered);
+}
+
+displayArticles(articles);
+
+// تبديل الوضع الليلي/النهاري
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+// تحقق من الوضع المحفوظ
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+    body.classList.add('dark-mode');
+    themeToggle.textContent = '🌙';
+} else {
+    themeToggle.textContent = '☀️';
+}
+
+// تبديل الوضع
+themeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    const isDark = body.classList.contains('dark-mode');
+    themeToggle.textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+</script>
+</body>
+</html>
