@@ -387,9 +387,9 @@
 		const closeQr = document.getElementById('closeQr');
 
 		// fixed link used for all visitors: replace with your published address
-		const fixedLink = encodeURIComponent(window.location.href);
+		const fixedLink = encodeURIComponent('https://mogtx.github.io/Al-Bayan-Library/');
 		qrButton.addEventListener('click', () => {
-			qrImage.src = `https://chart.googleapis.com/chart?cht=qr&chs=250x250&chl=${fixedLink}`;
+			qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${fixedLink}`;
 			qrModal.style.display = 'flex';
 		});
 
@@ -406,5 +406,6 @@
 	</script>
 </body>
 </html>
+
 
 
