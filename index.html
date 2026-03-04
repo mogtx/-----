@@ -234,20 +234,21 @@ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 
 		/* QR button styles */
 		.qr-button {
-			position: fixed;
-			bottom: 15px;
-			right: 15px;
-			background: #2d7be5;
-			color: #fff;
-			border: none;
-			border-radius: 50%;
-			width: 60px;
-			height: 60px;
-			font-size: 1.5rem;
-			cursor: pointer;
-			box-shadow: 0 4px 12px rgba(45,123,229,0.3);
-			transition: transform 0.2s, box-shadow 0.3s;
-		}
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #2d7be5;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45,123,229,0.3);
+    transition: transform 0.2s, box-shadow 0.3s;
+    z-index: 9999;   /* 👈 هذا المهم */
+}
 		.qr-button:hover {
 			transform: scale(1.08);
 			box-shadow: 0 6px 20px rgba(45,123,229,0.5);
@@ -327,24 +328,6 @@ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 			border-color: #31507e;
 			color: #c9d1d9;
 		}
-		.site-footer {
-    width: 80%;
-    max-width: 700px;
-    margin: 80px auto 40px auto;
-    padding: 45px 20px 25px 20px;
-    background: #9aa3a7;
-    border-radius: 30px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-    text-align: center;
-    position: relative;
-}
-
-/* الشعارين */
-.footer-logo-left,
-.footer-logo-right {
-    position: absolute;
-    top: 7px;
-}
 
 .footer-logo-left {
     left: 20px;
@@ -371,9 +354,63 @@ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     box-shadow: 0 6px 15px rgba(0,0,0,0.4);
 }
 
+	/* ===== ضبط الفوتر الجديد ===== */
+
+.footer-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 80px auto 40px auto;
+    padding: 60px 20px 30px 20px;
+    background: #9aa3a7;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    text-align: center;
+    position: relative;
+}
+
+.footer-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+}
+
+/* اليسار */
+.footer-logo.left {
+    left: 20px;
+}
+
+/* اليمين */
+.footer-logo.right {
+    right: 20px;
+}
+/* ===== خط فاصل احترافي ===== */
+
+.footer-divider {
+    width: 85%;
+    height: 2px;
+    margin: 50px auto 25px auto;
+    border-radius: 7px;
+    background: linear-gradient(to right, 
+        transparent, 
+        rgba(0, 0, 0, 0.25), 
+        transparent);
+}
+
+/* الوضع الليلي */
+body.dark-mode .footer-divider {
+    background: linear-gradient(to right, 
+        transparent, 
+        rgba(172, 170, 170, 0.25), 
+        transparent);
+}
+.dark-mode .footer-container p {
+    color: #000000;  
+}
 
 
-		@media (max-width: 768px) {
+@media (max-width: 768px) {
 			
 			.theme-toggle {
     position: fixed;
@@ -436,50 +473,25 @@ box-shadow: 0 5px 15px rgba(0,0,0,0)
         height: 50px;
         font-size: 1.2rem;
     }
-	@media (max-width: 768px) {
-
-    .site-footer {
-        width: 90%;
-        padding: 90px 20px 25px 20px;
-        text-align: center;
-    }
-
-    /* نحولهم من absolute إلى flex */
-    .footer-logo-left,
-    .footer-logo-right {
-        position: static;
-    }
-
-    /* نعمل حاوية للصور */
-    .site-footer::before {
-        content: "";
-        display: block;
-        width: 60px;
-        height: 3px;
-        background: rgba(0,0,0,0.15);
-        margin: 15px auto 20px auto;
-        border-radius: 5px;
-    }
-
-    /* نخلي الصور جنب بعض بستايل أنيق */
-    .site-footer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .footer-logo-left,
-    .footer-logo-right {
-        display: inline-block;
-        margin: 0 8px 15px 8px;
-    }
+}
+/* موبايل */
+@media (max-width: 768px) {
 
     .footer-logo {
-        width: 50px;
-        height: 50px;
+        width: 40px;
+        height: 40px;
+        top: 10px;
+    }
+
+    .footer-logo.left {
+        left: 12px;
+    }
+
+    .footer-logo.right {
+        right: 12px;
     }
 }
-}
+
 	</style>
 </head>
 <body>
@@ -513,22 +525,17 @@ box-shadow: 0 5px 15px rgba(0,0,0,0)
     </a>
 </div>
 
-<footer class="site-footer">
+<div class="footer-divider"></div>
+<div class="footer-container">
 
-    <!-- صورة اليسار -->
-    <div class="footer-logo-left">
-        <img src="favicon.png" class="footer-logo">
-    </div>
-
-    <!-- صورة اليمين -->
-    <div class="footer-logo-right">
-        <img src="favicon.png" class="footer-logo">
-    </div>
-
+    <img src="favicon.png" class="footer-logo left">
+    
     <p>© 2026 مكتبة البيان - جميع الحقوق محفوظة</p>
     <p>بإشراف مدرسة خالد بن الوليد الثانوية | مديرية لواء الموقر</p>
 
-</footer>
+    <img src="jordan.png" class="footer-logo right">
+
+</div>
 
 	<script>
 		const themeToggle = document.getElementById('themeToggle');
