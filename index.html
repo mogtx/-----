@@ -436,6 +436,49 @@ box-shadow: 0 5px 15px rgba(0,0,0,0)
         height: 50px;
         font-size: 1.2rem;
     }
+	@media (max-width: 768px) {
+
+    .site-footer {
+        width: 90%;
+        padding: 90px 20px 25px 20px;
+        text-align: center;
+    }
+
+    /* نحولهم من absolute إلى flex */
+    .footer-logo-left,
+    .footer-logo-right {
+        position: static;
+    }
+
+    /* نعمل حاوية للصور */
+    .site-footer::before {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: rgba(0,0,0,0.15);
+        margin: 15px auto 20px auto;
+        border-radius: 5px;
+    }
+
+    /* نخلي الصور جنب بعض بستايل أنيق */
+    .site-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-logo-left,
+    .footer-logo-right {
+        display: inline-block;
+        margin: 0 8px 15px 8px;
+    }
+
+    .footer-logo {
+        width: 50px;
+        height: 50px;
+    }
+}
 }
 	</style>
 </head>
@@ -479,7 +522,7 @@ box-shadow: 0 5px 15px rgba(0,0,0,0)
 
     <!-- صورة اليمين -->
     <div class="footer-logo-right">
-        <img src="jo.png" class="footer-logo">
+        <img src="favicon.png" class="footer-logo">
     </div>
 
     <p>© 2026 مكتبة البيان - جميع الحقوق محفوظة</p>
