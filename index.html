@@ -4,7 +4,6 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>مكتبة البيان</title>
-	<link rel="icon" type="image/png" href="favicon.png">
 	<style>
 		body {
 			background: linear-gradient(135deg, #232946 60%, #eaf2fb 100%);
@@ -16,6 +15,7 @@
 			font-family: 'Cairo', Arial, sans-serif;
 			margin: 0;
 		}
+		
 		   .container {
 			   background: #f6f7fb;
 			   padding: 50px 40px 40px 40px;
@@ -23,8 +23,9 @@
 			   box-shadow: 0 4px 24px rgba(35,41,70,0.12);
 			   text-align: center;
 			   margin-top: 40px;
-			   min-width: 1000px;
-			   min-height: 700px;
+			  width: 95%;
+max-width: 1100px;
+min-height: auto;
 			   max-width: 95vw;
 			   display: flex;
 			   flex-direction: column;
@@ -34,7 +35,7 @@
 			   overflow: hidden;
 		   }
 		   .library-title {
-    font-size: 3rem;
+    font-size: clamp(1.5rem, 5vw, 3rem);
     font-weight: 900;
     color: #fff;
     background: linear-gradient(135deg, #232946 0%, #2d7be5 80%, #a3bffa 100%);
@@ -113,23 +114,23 @@
 			margin-top: 60px;
 		}
 		   .section {
-			   background: #e0e7f0;
-			   border-radius: 30px;
-			   border: 2.5px solid #232946;
-			   box-shadow: 0 20px 10px rgba(35,41,70,0.07);
-			   padding: 30px 28px;
-			   min-width: 270px;
-			   min-height: 50px;
-			   max-width: 160px;
-			   display: flex;
-			   align-items: center;
-			   justify-content: center;
-			   text-align: center;
-			margin-top: 10px;
-			   margin-bottom: 30px;
-			   transition: transform 0.2s, box-shadow 0.3s, background 0.3s, opacity 0.4s;
-			   cursor: pointer;
-		   }
+    background: #e0e7f0;
+    border-radius: 30px;
+    border: 2.5px solid #232946;
+    box-shadow: 0 20px 10px rgba(35,41,70,0.07);
+    padding: 30px 28px;
+    min-height: 50px;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    transition: transform 0.2s, box-shadow 0.3s, background 0.3s, opacity 0.4s;
+    cursor: pointer;
+}
 		.section:hover {
 			transform: translateY(-6px) scale(1.03);
 			box-shadow: 0 6px 24px rgba(35,41,70,0.10), 0 0 20px rgba(45,123,229,0.3);
@@ -321,6 +322,52 @@
 			border-color: #31507e;
 			color: #c9d1d9;
 		}
+		@media (max-width: 768px) {
+
+    .container {
+        padding: 25px 15px;
+        margin-top: 20px;
+    }
+
+    .library-title {
+        font-size: 1.8rem;
+        padding: 20px;
+    }
+
+    .sections {
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .section {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .supervision {
+        font-size: 1rem;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .qr-button {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
 	</style>
 </head>
 <body>
@@ -407,7 +454,3 @@
 	</script>
 </body>
 </html>
-
-
-
-
